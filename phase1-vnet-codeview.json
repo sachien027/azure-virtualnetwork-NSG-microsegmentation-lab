@@ -1,0 +1,58 @@
+{
+    "name": "vnet-lab3-ci",
+    "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/virtualNetworks/vnet-lab3-ci",
+    "etag": "W/\"04971d2c-2203-4816-ab35-0a5254fff90d\"",
+    "type": "Microsoft.Network/virtualNetworks",
+    "location": "centralindia",
+    "tags": {},
+    "properties": {
+        "provisioningState": "Succeeded",
+        "resourceGuid": "5be40b1a-700a-4f37-8246-26b218bdd48c",
+        "addressSpace": {
+            "addressPrefixes": [
+                "10.30.0.0/16"
+            ]
+        },
+        "encryption": {
+            "enabled": false,
+            "enforcement": "AllowUnencrypted"
+        },
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+            {
+                "name": "snet-web",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/virtualNetworks/vnet-lab3-ci/subnets/snet-web",
+                "etag": "W/\"04971d2c-2203-4816-ab35-0a5254fff90d\"",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "addressPrefixes": [
+                        "10.30.1.0/24"
+                    ],
+                    "delegations": [],
+                    "privateEndpointNetworkPolicies": "Disabled",
+                    "privateLinkServiceNetworkPolicies": "Enabled",
+                    "defaultOutboundAccess": false
+                },
+                "type": "Microsoft.Network/virtualNetworks/subnets"
+            },
+            {
+                "name": "snet-app",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/virtualNetworks/vnet-lab3-ci/subnets/snet-app",
+                "etag": "W/\"04971d2c-2203-4816-ab35-0a5254fff90d\"",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "addressPrefixes": [
+                        "10.30.2.0/24"
+                    ],
+                    "delegations": [],
+                    "privateEndpointNetworkPolicies": "Disabled",
+                    "privateLinkServiceNetworkPolicies": "Enabled",
+                    "defaultOutboundAccess": false
+                },
+                "type": "Microsoft.Network/virtualNetworks/subnets"
+            }
+        ],
+        "virtualNetworkPeerings": [],
+        "enableDdosProtection": false
+    }
+}

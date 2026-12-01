@@ -1,0 +1,197 @@
+{
+    "name": "nsg-web",
+    "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web",
+    "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "location": "centralindia",
+    "tags": {},
+    "properties": {
+        "provisioningState": "Succeeded",
+        "resourceGuid": "9c030cba-1a71-4653-a2d3-995896896a80",
+        "securityRules": [
+            {
+                "name": "Allow-SSH-MyIP",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/securityRules/Allow-SSH-MyIP",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "22",
+                    "sourceAddressPrefix": "<Redacted-Home-IP>",
+                    "destinationAddressPrefix": "*",
+                    "priority": 100,
+                    "description": "Allow inbound SSH (TCP 22) exclusively from administrator public IP for secure management of vm-web.",
+                    "protocol": "TCP",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "Allow-HTTP-Internet",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/securityRules/Allow-HTTP-Internet",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "80",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 110,
+                    "description": "Allow public inbound HTTP (TCP 80) traffic from the Internet to the web tier in snet-web.",
+                    "protocol": "TCP",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            }
+        ],
+        "defaultSecurityRules": [
+            {
+                "name": "AllowVnetInBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/AllowVnetInBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "VirtualNetwork",
+                    "destinationAddressPrefix": "VirtualNetwork",
+                    "priority": 65000,
+                    "description": "Allow inbound traffic from all VMs in VNET",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowAzureLoadBalancerInBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "AzureLoadBalancer",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65001,
+                    "description": "Allow inbound traffic from azure load balancer",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "DenyAllInBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/DenyAllInBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65500,
+                    "description": "Deny all inbound traffic",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowVnetOutBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/AllowVnetOutBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "VirtualNetwork",
+                    "destinationAddressPrefix": "VirtualNetwork",
+                    "priority": 65000,
+                    "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowInternetOutBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/AllowInternetOutBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "Internet",
+                    "priority": 65001,
+                    "description": "Allow outbound traffic from all VMs to Internet",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "DenyAllOutBound",
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/rg-lab3-networking-ci/providers/Microsoft.Network/networkSecurityGroups/nsg-web/defaultSecurityRules/DenyAllOutBound",
+                "etag": "W/\"32a3fcb0-4d60-4cf8-8b9b-8930473a18d1\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65500,
+                    "description": "Deny all outbound traffic",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            }
+        ],
+        "subnets": [
+            {
+                "id": "/subscriptions/<REDACTED-SUBSCRIPTION-ID>/resourceGroups/RG-LAB3-NETWORKING-CI/providers/Microsoft.Network/virtualNetworks/VNET-LAB3-CI/subnets/SNET-WEB"
+            }
+        ]
+    }
+}
